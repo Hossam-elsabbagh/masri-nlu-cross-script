@@ -83,7 +83,7 @@ def train_head(source, revision, task, tokenizer, labels, parts, config, output)
         model.base_model.requires_grad_(False)
     batch = config["batch_size"]
     if not torch.cuda.is_available():
-        batch = min(batch, 2)
+        batch = config.get("cpu_batch_size", min(batch, 2))
     args = TrainingArguments(
         output_dir=str(output / "training"),
         learning_rate=config["learning_rate"],
@@ -92,6 +92,7 @@ def train_head(source, revision, task, tokenizer, labels, parts, config, output)
         per_device_train_batch_size=batch,
         per_device_eval_batch_size=batch,
         eval_strategy="epoch",
+        group_by_length=not smoke,
         save_strategy="no" if smoke else "epoch",
         load_best_model_at_end=not smoke,
         metric_for_best_model="eval_loss",
