@@ -60,6 +60,8 @@ On macOS or Linux, use `.venv/bin/python` in place of `& $py`. Preparation write
 
 Add `--transformers` to the complete pipeline to request both backbones on both benchmarks. Quick transformer mode freezes the pretrained encoder and runs two training steps per head. Full transformer mode updates the entire encoder and selects the checkpoint by validation loss. Full transformer experiments require suitable GPU memory and disk space and are marked by execution status in the results. See [reproducibility](docs/reproducibility.md).
 
+The CPU smoke checks trained and reloaded both task heads for both backbones on both datasets. The workflow publishes aggregate metrics and loss logs. See the [transformer evidence](docs/transformer_smoke_results.json) and the [recorded GitHub Actions run](https://github.com/Hossam-elsabbagh/masri-nlu-cross-script/actions/runs/48821271153).
+
 ### Local demo
 
 ```powershell

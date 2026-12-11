@@ -1,0 +1,552 @@
+{
+  "camelbert/massive": {
+    "n": 18,
+    "intent": {
+      "alarm_query": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1.0
+      },
+      "alarm_remove": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1.0
+      },
+      "alarm_set": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1.0
+      },
+      "audio_volume_mute": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1.0
+      },
+      "calendar_query": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 0.0
+      },
+      "datetime_convert": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1.0
+      },
+      "datetime_query": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1.0
+      },
+      "general_greet": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1.0
+      },
+      "general_joke": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1.0
+      },
+      "general_quirky": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1.0
+      },
+      "iot_cleaning": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1.0
+      },
+      "iot_hue_lightchange": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1.0
+      },
+      "iot_hue_lightoff": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1.0
+      },
+      "iot_hue_lighton": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1.0
+      },
+      "iot_hue_lightup": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1.0
+      },
+      "music_likeness": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1.0
+      },
+      "play_music": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1.0
+      },
+      "play_podcasts": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 0.0
+      },
+      "takeaway_order": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1.0
+      },
+      "weather_query": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1.0
+      },
+      "accuracy": 0.0,
+      "macro avg": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 18.0
+      },
+      "weighted avg": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 18.0
+      }
+    },
+    "slots": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 12
+    },
+    "slot_exact_match": 0.0,
+    "joint_exact_match": 0.0,
+    "configuration": {
+      "seed": 42,
+      "epochs": 1,
+      "learning_rate": 0.0002,
+      "batch_size": 2,
+      "max_length": 48,
+      "max_steps": 2,
+      "evaluation_limit": 18,
+      "freeze_encoder": true,
+      "use_safetensors": false,
+      "source": "CAMeL-Lab/bert-base-arabic-camelbert-da",
+      "revision": "231698eab9ebf0ae7b518a64277b81b2fe829f2d",
+      "mode": "quick",
+      "benchmark": "massive",
+      "partition_sizes": [
+        18,
+        18,
+        18
+      ],
+      "torch": "2.8.0+cpu",
+      "python": "3.11.18",
+      "device": "cpu",
+      "elapsed_seconds": 9.470680454999993,
+      "github_actions_run": "https://github.com/Hossam-elsabbagh/masri-nlu-cross-script/actions/runs/48821271153",
+      "training_commit": "db304da1a2fe88c64c61b0cfbad10f94017e0e84"
+    }
+  },
+  "camelbert/egyptian": {
+    "n": 18,
+    "intent": {
+      "COMPLETE_TASK": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 2.0
+      },
+      "CREATE_EVENT": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1.0
+      },
+      "CREATE_REMINDER": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 3.0
+      },
+      "CREATE_TASK": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 3.0
+      },
+      "DELETE_REMINDER": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 3.0
+      },
+      "DRAFT_EMAIL": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1.0
+      },
+      "OUT_OF_SCOPE": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1.0
+      },
+      "UPDATE_EVENT": {
+        "precision": 0.05555555555555555,
+        "recall": 1.0,
+        "f1-score": 0.10526315789473684,
+        "support": 1.0
+      },
+      "UPDATE_REMINDER": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 3.0
+      },
+      "accuracy": 0.05555555555555555,
+      "macro avg": {
+        "precision": 0.006172839506172839,
+        "recall": 0.1111111111111111,
+        "f1-score": 0.011695906432748537,
+        "support": 18.0
+      },
+      "weighted avg": {
+        "precision": 0.0030864197530864196,
+        "recall": 0.05555555555555555,
+        "f1-score": 0.005847953216374269,
+        "support": 18.0
+      }
+    },
+    "slots": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 33
+    },
+    "slot_exact_match": 0.0,
+    "joint_exact_match": 0.0,
+    "configuration": {
+      "seed": 42,
+      "epochs": 1,
+      "learning_rate": 0.0002,
+      "batch_size": 2,
+      "max_length": 48,
+      "max_steps": 2,
+      "evaluation_limit": 18,
+      "freeze_encoder": true,
+      "use_safetensors": false,
+      "source": "CAMeL-Lab/bert-base-arabic-camelbert-da",
+      "revision": "231698eab9ebf0ae7b518a64277b81b2fe829f2d",
+      "mode": "quick",
+      "benchmark": "egyptian",
+      "partition_sizes": [
+        18,
+        18,
+        18
+      ],
+      "torch": "2.8.0+cpu",
+      "python": "3.11.18",
+      "device": "cpu",
+      "elapsed_seconds": 5.664778353000003,
+      "github_actions_run": "https://github.com/Hossam-elsabbagh/masri-nlu-cross-script/actions/runs/48821271153",
+      "training_commit": "db304da1a2fe88c64c61b0cfbad10f94017e0e84"
+    }
+  },
+  "xlmr/massive": {
+    "n": 18,
+    "intent": {
+      "alarm_query": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1.0
+      },
+      "alarm_remove": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1.0
+      },
+      "alarm_set": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1.0
+      },
+      "audio_volume_mute": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1.0
+      },
+      "datetime_convert": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1.0
+      },
+      "datetime_query": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1.0
+      },
+      "general_greet": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1.0
+      },
+      "general_joke": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1.0
+      },
+      "general_quirky": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1.0
+      },
+      "iot_cleaning": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1.0
+      },
+      "iot_hue_lightchange": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1.0
+      },
+      "iot_hue_lightoff": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1.0
+      },
+      "iot_hue_lighton": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1.0
+      },
+      "iot_hue_lightup": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1.0
+      },
+      "lists_remove": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 0.0
+      },
+      "music_likeness": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1.0
+      },
+      "play_music": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1.0
+      },
+      "takeaway_order": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1.0
+      },
+      "weather_query": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1.0
+      },
+      "accuracy": 0.0,
+      "macro avg": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 18.0
+      },
+      "weighted avg": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 18.0
+      }
+    },
+    "slots": {
+      "precision": 0.0078125,
+      "recall": 0.08333333333333333,
+      "f1": 0.014285714285714285,
+      "support": 12
+    },
+    "slot_exact_match": 0.0,
+    "joint_exact_match": 0.0,
+    "configuration": {
+      "seed": 42,
+      "epochs": 1,
+      "learning_rate": 0.0002,
+      "batch_size": 2,
+      "max_length": 48,
+      "max_steps": 2,
+      "evaluation_limit": 18,
+      "freeze_encoder": true,
+      "use_safetensors": true,
+      "source": "FacebookAI/xlm-roberta-base",
+      "revision": "e73636d4f797dec63c3081bb6ed5c7b0bb3f2089",
+      "mode": "quick",
+      "benchmark": "massive",
+      "partition_sizes": [
+        18,
+        18,
+        18
+      ],
+      "torch": "2.8.0+cpu",
+      "python": "3.11.18",
+      "device": "cpu",
+      "elapsed_seconds": 14.720674429999974,
+      "github_actions_run": "https://github.com/Hossam-elsabbagh/masri-nlu-cross-script/actions/runs/48821271153",
+      "training_commit": "db304da1a2fe88c64c61b0cfbad10f94017e0e84"
+    }
+  },
+  "xlmr/egyptian": {
+    "n": 18,
+    "intent": {
+      "COMPLETE_TASK": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 2.0
+      },
+      "CREATE_EVENT": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1.0
+      },
+      "CREATE_REMINDER": {
+        "precision": 0.16666666666666666,
+        "recall": 1.0,
+        "f1-score": 0.2857142857142857,
+        "support": 3.0
+      },
+      "CREATE_TASK": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 3.0
+      },
+      "DELETE_REMINDER": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 3.0
+      },
+      "DRAFT_EMAIL": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1.0
+      },
+      "OUT_OF_SCOPE": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1.0
+      },
+      "UPDATE_EVENT": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1.0
+      },
+      "UPDATE_REMINDER": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 3.0
+      },
+      "accuracy": 0.16666666666666666,
+      "macro avg": {
+        "precision": 0.018518518518518517,
+        "recall": 0.1111111111111111,
+        "f1-score": 0.031746031746031744,
+        "support": 18.0
+      },
+      "weighted avg": {
+        "precision": 0.027777777777777776,
+        "recall": 0.16666666666666666,
+        "f1-score": 0.047619047619047616,
+        "support": 18.0
+      }
+    },
+    "slots": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 33
+    },
+    "slot_exact_match": 0.0,
+    "joint_exact_match": 0.0,
+    "configuration": {
+      "seed": 42,
+      "epochs": 1,
+      "learning_rate": 0.0002,
+      "batch_size": 2,
+      "max_length": 48,
+      "max_steps": 2,
+      "evaluation_limit": 18,
+      "freeze_encoder": true,
+      "use_safetensors": true,
+      "source": "FacebookAI/xlm-roberta-base",
+      "revision": "e73636d4f797dec63c3081bb6ed5c7b0bb3f2089",
+      "mode": "quick",
+      "benchmark": "egyptian",
+      "partition_sizes": [
+        18,
+        18,
+        18
+      ],
+      "torch": "2.8.0+cpu",
+      "python": "3.11.18",
+      "device": "cpu",
+      "elapsed_seconds": 8.837550147999991,
+      "github_actions_run": "https://github.com/Hossam-elsabbagh/masri-nlu-cross-script/actions/runs/48821271153",
+      "training_commit": "db304da1a2fe88c64c61b0cfbad10f94017e0e84"
+    }
+  }
+}

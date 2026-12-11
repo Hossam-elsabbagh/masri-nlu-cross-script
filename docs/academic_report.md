@@ -67,7 +67,16 @@ MASSIVE contributed 16,521 valid source rows across 60 intent labels and 55 obse
 
 The normalized MASSIVE baseline's intent accuracy has a 95% Wilson interval of 77.45% to 80.38% under an independent-utterance approximation.
 
-Full transformer comparisons are unreported. No completed transformer smoke artifact was available at report generation.
+Full transformer comparisons are unreported.
+
+Completed transformer smoke checks (frozen encoder, two steps per head)
+
+| Study | Model | Test N | Device | Model revision |
+| --- | --- | --- | --- | --- |
+| egyptian | camelbert | 18 | cpu | 231698eab9ebf0ae7b518a64277b81b2fe829f2d |
+| egyptian | xlmr | 18 | cpu | e73636d4f797dec63c3081bb6ed5c7b0bb3f2089 |
+| massive | camelbert | 18 | cpu | 231698eab9ebf0ae7b518a64277b81b2fe829f2d |
+| massive | xlmr | 18 | cpu | e73636d4f797dec63c3081bb6ed5c7b0bb3f2089 |
 
 ### Comparative analysis
 
