@@ -38,6 +38,15 @@ MASSIVE contributed 16,521 valid source rows across 60 intent labels and 55 obse
 
 Each script contains nine generated held-out examples.
 
+| Experiment | Groups | Intent agreement | All variants jointly correct |
+| --- | --- | --- | --- |
+| normalized | 9 | 55.56% | 0.00% |
+| raw | 9 | 55.56% | 0.00% |
+| raw-arabic-only | 9 | 11.11% | 11.11% |
+| transliterated | 9 | 55.56% | 0.00% |
+
+The normalized MASSIVE baseline's intent accuracy has a 95% Wilson interval of 77.45% to 80.38% under an independent-utterance approximation.
+
 ## Exact-match errors
 
 - Egyptian (27 examples) had 20 slot-only errors, 0 intent-only errors, and 5 examples with both types of error.

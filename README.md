@@ -86,3 +86,14 @@ Open [the local Gradio demo](http://127.0.0.1:7860). It loads the full Egyptian 
 | `.github/workflows/tests.yml` | CPU test workflow without dataset downloads |
 
 MASSIVE uses CC BY 4.0. The ArE-CSTD card gives conflicting usage terms, so this project records metadata and excludes corpus text. Nile-Chat Arabizi-Egypt is gated and lists CC BY-NC 4.0. External datasets and model weights retain their own terms. See the [dataset card](docs/dataset_card.md) and [citation metadata](CITATION.cff).
+
+## Export the report
+
+```powershell
+& $py scripts/report_results.py
+& $py -m pip install -r requirements-report.txt
+& $py scripts/export_pdf.py
+& $py scripts/verify_demo.py
+```
+
+Report generation reads local metric artifacts, writes the Markdown results, and regenerates class distribution figures. The PDF is saved to `outputs/pdf/MasriNLU-report.pdf`. The demo check requires the optional Gradio dependencies and the full Egyptian baseline.

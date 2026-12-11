@@ -1,4 +1,5 @@
 import csv
+from math import sqrt
 from pathlib import Path
 
 from masrinlu.data import load_json, save_json
@@ -55,8 +56,26 @@ def dataset_chart(audit, path):
     plt.close(fig)
 
 
+def wilson_interval(accuracy, count):
+    z = 1.959963984540054
+    denominator = 1 + z**2 / count
+    middle = (accuracy + z**2 / (2 * count)) / denominator
+    radius = z * sqrt(accuracy * (1 - accuracy) / count + z**2 / (4 * count**2))
+    return percent(middle - radius / denominator), percent(
+        middle + radius / denominator
+    )
+
+
 def collect():
-    runs, pilot_by_script, errors, smokes = [], [], [], []
+    runs, pilot_by_script, errors, smokes, paired, full_transformers = (
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+    )
+    uncertainty = ""
     sources = {
         name: load_json(OUTPUTS / f"{name}-inspection.json")
         for name in ("massive", "egyptian")
@@ -68,6 +87,21 @@ def collect():
         if study == "egyptian" and method == "learned":
             for script, scores in result["by_script"].items():
                 pilot_by_script.append(summarise(script, experiment, method, scores))
+            group = result["paired"]
+            paired.append(
+                [
+                    experiment,
+                    group["groups"],
+                    percent(group["intent_consistency"]),
+                    percent(group["all_variants_jointly_correct"]),
+                ]
+            )
+        if (study, experiment, method) == ("massive", "normalized", "learned"):
+            lower, upper = wilson_interval(result["intent"]["accuracy"], result["n"])
+            uncertainty = (
+                f"The normalized MASSIVE baseline's intent accuracy has a 95% Wilson interval "
+                f"of {lower} to {upper} under an independent-utterance approximation."
+            )
         if (study, experiment, method) in (
             ("massive", "normalized", "learned"),
             ("egyptian", "raw", "learned"),
@@ -91,6 +125,9 @@ def collect():
                 result["configuration"]["revision"],
             ]
         )
+    for path in sorted((OUTPUTS / "full").glob("*/*/metrics.json")):
+        study, model = path.parts[-3:-1]
+        full_transformers.append(summarise(study, model, "BIO", load_json(path)))
     if not runs:
         raise FileNotFoundError(
             "Run the full baseline pipeline before building the report"
@@ -112,6 +149,8 @@ def collect():
         f"{pilot['groups']} semantic groups, with {pilot['reviewed']} human-reviewed examples."
     )
     status = "Full transformer comparisons are unreported."
+    if full_transformers:
+        status = "Full transformer runs\n\n" + table(LABELS, full_transformers)
     if smokes:
         status += "\n\nCompleted transformer smoke checks (frozen encoder, two steps per head)\n\n"
         status += table(
@@ -130,6 +169,18 @@ def collect():
         + "\n\n## Egyptian pilot by script\n\n"
         + detail
         + "\n\nEach script contains nine generated held-out examples.\n\n"
+        + table(
+            (
+                "Experiment",
+                "Groups",
+                "Intent agreement",
+                "All variants jointly correct",
+            ),
+            paired,
+        )
+        + "\n\n"
+        + uncertainty
+        + "\n\n"
         + "## Exact-match errors\n\n"
         + error_text
         + "\n\n"
@@ -154,7 +205,7 @@ def collect():
         and row[1] in {"raw", "raw-arabic-only"}
     ]
     report = template.replace(
-        "{{RESULTS}}", "\n\n".join((intro, table(LABELS, main), status))
+        "{{RESULTS}}", "\n\n".join((intro, table(LABELS, main), uncertainty, status))
     )
     report = report.replace("{{ERRORS}}", error_text)
     (DOCS / "academic_report.md").write_text(report, encoding="utf-8")

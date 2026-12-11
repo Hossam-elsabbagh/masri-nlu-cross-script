@@ -65,6 +65,8 @@ MASSIVE contributed 16,521 valid source rows across 60 intent labels and 55 obse
 | massive | normalized | learned | 2974 | 78.95% | 73.78% | 65.95% | 52.45% |
 | massive | raw | learned | 2974 | 78.14% | 72.50% | 65.95% | 51.58% |
 
+The normalized MASSIVE baseline's intent accuracy has a 95% Wilson interval of 77.45% to 80.38% under an independent-utterance approximation.
+
 Full transformer comparisons are unreported. No completed transformer smoke artifact was available at report generation.
 
 ### Comparative analysis

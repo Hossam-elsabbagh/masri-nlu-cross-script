@@ -1,7 +1,15 @@
 {
   "models": {
-    "camelbert": "CAMeL-Lab/bert-base-arabic-camelbert-da",
-    "xlmr": "FacebookAI/xlm-roberta-base"
+    "camelbert": {
+      "id": "CAMeL-Lab/bert-base-arabic-camelbert-da",
+      "revision": "231698eab9ebf0ae7b518a64277b81b2fe829f2d",
+      "use_safetensors": false
+    },
+    "xlmr": {
+      "id": "FacebookAI/xlm-roberta-base",
+      "revision": "e73636d4f797dec63c3081bb6ed5c7b0bb3f2089",
+      "use_safetensors": true
+    }
   },
   "quick": {"seed": 42, "epochs": 1, "learning_rate": 0.0002, "batch_size": 2, "max_length": 48, "max_steps": 2, "evaluation_limit": 18, "freeze_encoder": true},
   "full": {"seed": 42, "epochs": 5, "learning_rate": 0.00002, "batch_size": 4, "max_length": 96, "max_steps": -1, "evaluation_limit": null, "freeze_encoder": false}

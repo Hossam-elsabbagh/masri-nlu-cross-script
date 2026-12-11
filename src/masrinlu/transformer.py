@@ -4,7 +4,6 @@ import platform
 import time
 
 import torch
-from huggingface_hub import HfApi
 from torch.utils.data import Dataset
 from transformers import (
     AutoModelForSequenceClassification,
@@ -72,6 +71,7 @@ def train_head(source, revision, task, tokenizer, labels, parts, config, output)
         revision=revision,
         id2label=dict(enumerate(labels)),
         label2id=label_ids,
+        use_safetensors=config["use_safetensors"],
     )
     collator = (
         DataCollatorWithPadding(tokenizer)
@@ -121,6 +121,7 @@ def train_head(source, revision, task, tokenizer, labels, parts, config, output)
         raise RuntimeError("Non-finite training or validation loss")
     trainer.save_model(str(output / "model"))
     save_json(output / "log.json", trainer.state.log_history)
+    plot_losses(trainer.state.log_history, output / "loss.png")
     del trainer, model
     gc.collect()
     if torch.cuda.is_available():
@@ -161,6 +162,24 @@ def train_head(source, revision, task, tokenizer, labels, parts, config, output)
     return predicted
 
 
+def plot_losses(history, output):
+    import matplotlib
+
+    matplotlib.use("Agg")
+    from matplotlib import pyplot as plt
+
+    figure, axis = plt.subplots(figsize=(6, 4), layout="constrained")
+    for key, label in (("loss", "Training"), ("eval_loss", "Development")):
+        pairs = [(point["step"], point[key]) for point in history if key in point]
+        if pairs:
+            steps, values = zip(*pairs)
+            axis.plot(steps, values, marker="o", label=label)
+    axis.set(xlabel="Optimizer step", ylabel="Cross-entropy loss")
+    axis.legend()
+    figure.savefig(output, dpi=135)
+    plt.close(figure)
+
+
 def smoke_part(rows, limit):
     if limit is None:
         return rows
@@ -179,8 +198,10 @@ def smoke_part(rows, limit):
 def run_transformer(model_name, benchmark, mode, path):
     start = time.perf_counter()
     config = load_json(path)
-    source = config["models"][model_name]
-    settings = config[mode]
+    model_config = config["models"][model_name]
+    source = model_config["id"]
+    revision = model_config["revision"]
+    settings = config[mode] | {"use_safetensors": model_config["use_safetensors"]}
     if not torch.cuda.is_available():
         torch.set_num_threads(min(torch.get_num_threads(), 4))
     parts = partitions(benchmark, mode)
@@ -191,7 +212,6 @@ def run_transformer(model_name, benchmark, mode, path):
         # Build label mappings from the fit partition, with a tiny training and evaluation cohort.
         limit = settings["evaluation_limit"]
         parts = [smoke_part(part, limit) for part in parts]
-    revision = HfApi().model_info(source, timeout=30).sha
     tokenizer = AutoTokenizer.from_pretrained(source, revision=revision, use_fast=True)
     if not tokenizer.is_fast:
         raise RuntimeError("Exact span extraction requires a fast tokenizer")

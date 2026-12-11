@@ -25,3 +25,5 @@ Select the shortest complete substring that carries the value. Exclude syntactic
 Run data preparation and copy `data/processed/egyptian-review.csv` to a private working file. A reviewer checks the intent, script label, meaning consistency, and each raw span. Corrections should preserve the group and family keys. Mark accepted rows `reviewed` with a reviewer pseudonym. An independent reviewer adjudicates disagreements and records the resolution in `notes`. Keep generated, reviewed, and independently authored results distinct. Held-out examples authored by people should receive new family identifiers and undergo the same leakage check.
 
 The current generator assigns `automatically_generated` and an empty reviewer field. The experimental pipeline measures the generated cohort only.
+
+Validate the working file with `python -m masrinlu.cli validate-review data/processed/egyptian-review.csv`. This checks declared status, ontology, offsets, and split integrity. Review quality still depends on the human adjudication process.

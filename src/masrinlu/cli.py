@@ -146,6 +146,8 @@ def main():
     data = sub.add_parser("prepare")
     data.add_argument("--benchmark", choices=(*BENCHMARKS, "all"), default="all")
     sub.add_parser("sources")
+    review = sub.add_parser("validate-review")
+    review.add_argument("file", type=Path)
     baseline = sub.add_parser("baseline")
     baseline.add_argument("--benchmark", choices=BENCHMARKS, required=True)
     baseline.add_argument("--mode", choices=("quick", "full"), default="full")
@@ -172,6 +174,10 @@ def main():
         from masrinlu.sources import inspect_sources
 
         inspect_sources(OUTPUTS / "sources.json")
+    elif args.command == "validate-review":
+        from masrinlu.review import validate_review
+
+        print(validate_review(args.file))
     elif args.command == "prepare":
         for benchmark in BENCHMARKS if args.benchmark == "all" else (args.benchmark,):
             prepare(benchmark)
