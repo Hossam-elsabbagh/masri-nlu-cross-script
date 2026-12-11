@@ -69,7 +69,13 @@ def wilson_interval(accuracy, count):
 def transformer_records(mode):
     suffix = "smoke" if mode == "quick" else "full"
     published = DOCS / f"transformer_{suffix}_results.json"
-    records = load_json(published) if published.is_file() else {}
+    records = {}
+    if published.is_file():
+        for name, record in load_json(published).items():
+            first, second = name.split("/", 1)
+            study = record["configuration"]["benchmark"]
+            model = second if first == study else first
+            records[f"{study}/{model}"] = record
     for path in (OUTPUTS / mode).glob("*/*/metrics.json"):
         study, model = path.parts[-3:-1]
         record = load_json(path)
@@ -86,12 +92,20 @@ def compare_study(title, candidates):
         ("exact entity F1", lambda run: run["slots"]["f1"]),
         ("joint exact match", lambda run: run["joint_exact_match"]),
     )
-    sentences = []
+    grouped_leaders = {}
     for metric, value in observations:
         best = max(value(record) for record in candidates.values())
         leaders = [name for name, result in candidates.items() if value(result) == best]
-        sentences.append(f"{' and '.join(leaders)} led {metric} at {percent(best)}")
-    return f"For {title}, " + ", ".join(sentences[:-1]) + ", and " + sentences[-1] + "."
+        grouped_leaders.setdefault(" and ".join(leaders), []).append(
+            f"{metric} ({percent(best)})"
+        )
+    summaries = [
+        f"{leader} led "
+        + (", ".join(metrics[:-1]) + " and " if len(metrics) > 1 else "")
+        + metrics[-1]
+        for leader, metrics in grouped_leaders.items()
+    ]
+    return f"For {title}, " + ". ".join(summaries) + "."
 
 
 def collect():

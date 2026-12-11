@@ -12,7 +12,7 @@ MasriNLU predicts a request intent and extracts labeled spans such as dates, tim
 | Egyptian cross-script pilot | Project-authored templates, automated offsets, zero human-reviewed examples | Compare Arabic, Arabic–English, and Arabizi on paired requests |
 | ArE-CSTD and Nile-Chat | Supplementary corpora | Inspect provenance and access restrictions |
 
-[Measured results](docs/results.md) · [Academic report](docs/academic_report.md) · [Dataset card](docs/dataset_card.md) · [Annotation guidelines](docs/annotation_guidelines.md)
+[Measured results](docs/results.md) · [Academic report](docs/academic_report.md) · [Submission PDF](docs/MasriNLU-report.pdf) · [Dataset card](docs/dataset_card.md) · [Annotation guidelines](docs/annotation_guidelines.md)
 
 ```mermaid
 flowchart LR
