@@ -1,0 +1,1090 @@
+{
+  "egyptian/camelbert": {
+    "n": 27,
+    "intent": {
+      "COMPLETE_TASK": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 3.0
+      },
+      "CREATE_EVENT": {
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1-score": 0.6666666666666666,
+        "support": 3.0
+      },
+      "CREATE_REMINDER": {
+        "precision": 0.75,
+        "recall": 1.0,
+        "f1-score": 0.8571428571428571,
+        "support": 3.0
+      },
+      "CREATE_TASK": {
+        "precision": 1.0,
+        "recall": 0.6666666666666666,
+        "f1-score": 0.8,
+        "support": 3.0
+      },
+      "DELETE_REMINDER": {
+        "precision": 0.5,
+        "recall": 0.6666666666666666,
+        "f1-score": 0.5714285714285714,
+        "support": 3.0
+      },
+      "DRAFT_EMAIL": {
+        "precision": 0.6666666666666666,
+        "recall": 0.6666666666666666,
+        "f1-score": 0.6666666666666666,
+        "support": 3.0
+      },
+      "OUT_OF_SCOPE": {
+        "precision": 0.6666666666666666,
+        "recall": 0.6666666666666666,
+        "f1-score": 0.6666666666666666,
+        "support": 3.0
+      },
+      "UPDATE_EVENT": {
+        "precision": 1.0,
+        "recall": 0.3333333333333333,
+        "f1-score": 0.5,
+        "support": 3.0
+      },
+      "UPDATE_REMINDER": {
+        "precision": 0.75,
+        "recall": 1.0,
+        "f1-score": 0.8571428571428571,
+        "support": 3.0
+      },
+      "accuracy": 0.6666666666666666,
+      "macro avg": {
+        "precision": 0.6481481481481481,
+        "recall": 0.6666666666666666,
+        "f1-score": 0.6206349206349205,
+        "support": 27.0
+      },
+      "weighted avg": {
+        "precision": 0.6481481481481481,
+        "recall": 0.6666666666666666,
+        "f1-score": 0.6206349206349208,
+        "support": 27.0
+      }
+    },
+    "slots": {
+      "precision": 0.29508196721311475,
+      "recall": 0.375,
+      "f1": 0.3302752293577982,
+      "support": 48
+    },
+    "slot_exact_match": 0.14814814814814814,
+    "joint_exact_match": 0.1111111111111111,
+    "error_categories": {
+      "slots_only": 15,
+      "correct": 3,
+      "both": 8,
+      "intent_only": 1
+    },
+    "confusion_labels": [
+      "COMPLETE_TASK",
+      "CREATE_EVENT",
+      "CREATE_REMINDER",
+      "CREATE_TASK",
+      "DELETE_REMINDER",
+      "DRAFT_EMAIL",
+      "OUT_OF_SCOPE",
+      "UPDATE_EVENT",
+      "UPDATE_REMINDER"
+    ],
+    "confusion_matrix": [
+      [
+        0,
+        0,
+        1,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        2,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3
+      ]
+    ],
+    "per_slot": {
+      "DATE": {
+        "precision": 0.23076923076923078,
+        "recall": 0.25,
+        "f1": 0.24,
+        "support": 12
+      },
+      "EVENT": {
+        "precision": 0.4,
+        "recall": 0.3333333333333333,
+        "f1": 0.36363636363636365,
+        "support": 6
+      },
+      "LOCATION": {
+        "precision": 0.3333333333333333,
+        "recall": 0.3333333333333333,
+        "f1": 0.3333333333333333,
+        "support": 3
+      },
+      "RECIPIENT": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 3
+      },
+      "TASK": {
+        "precision": 0.20689655172413793,
+        "recall": 0.3333333333333333,
+        "f1": 0.2553191489361702,
+        "support": 18
+      },
+      "TIME": {
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "f1": 0.8,
+        "support": 6
+      }
+    },
+    "by_script": {
+      "arabic": {
+        "n": 9,
+        "intent": {
+          "COMPLETE_TASK": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 1.0
+          },
+          "CREATE_EVENT": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1-score": 0.6666666666666666,
+            "support": 1.0
+          },
+          "CREATE_REMINDER": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 1.0
+          },
+          "CREATE_TASK": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 1.0
+          },
+          "DELETE_REMINDER": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1-score": 0.6666666666666666,
+            "support": 1.0
+          },
+          "DRAFT_EMAIL": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 1.0
+          },
+          "OUT_OF_SCOPE": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 1.0
+          },
+          "UPDATE_EVENT": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 1.0
+          },
+          "UPDATE_REMINDER": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 1.0
+          },
+          "accuracy": 0.7777777777777778,
+          "macro avg": {
+            "precision": 0.6666666666666666,
+            "recall": 0.7777777777777778,
+            "f1-score": 0.7037037037037037,
+            "support": 9.0
+          },
+          "weighted avg": {
+            "precision": 0.6666666666666666,
+            "recall": 0.7777777777777778,
+            "f1-score": 0.7037037037037037,
+            "support": 9.0
+          }
+        },
+        "slots": {
+          "precision": 0.6666666666666666,
+          "recall": 0.5,
+          "f1": 0.5714285714285714,
+          "support": 16
+        },
+        "slot_exact_match": 0.3333333333333333,
+        "joint_exact_match": 0.2222222222222222,
+        "error_categories": {
+          "slots_only": 5,
+          "correct": 2,
+          "intent_only": 1,
+          "both": 1
+        }
+      },
+      "code_switched": {
+        "n": 9,
+        "intent": {
+          "COMPLETE_TASK": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 1.0
+          },
+          "CREATE_EVENT": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1-score": 0.6666666666666666,
+            "support": 1.0
+          },
+          "CREATE_REMINDER": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 1.0
+          },
+          "CREATE_TASK": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 1.0
+          },
+          "DELETE_REMINDER": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1-score": 0.6666666666666666,
+            "support": 1.0
+          },
+          "DRAFT_EMAIL": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 1.0
+          },
+          "OUT_OF_SCOPE": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 1.0
+          },
+          "UPDATE_EVENT": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 1.0
+          },
+          "UPDATE_REMINDER": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 1.0
+          },
+          "accuracy": 0.7777777777777778,
+          "macro avg": {
+            "precision": 0.6666666666666666,
+            "recall": 0.7777777777777778,
+            "f1-score": 0.7037037037037037,
+            "support": 9.0
+          },
+          "weighted avg": {
+            "precision": 0.6666666666666666,
+            "recall": 0.7777777777777778,
+            "f1-score": 0.7037037037037037,
+            "support": 9.0
+          }
+        },
+        "slots": {
+          "precision": 0.23809523809523808,
+          "recall": 0.3125,
+          "f1": 0.2702702702702703,
+          "support": 16
+        },
+        "slot_exact_match": 0.1111111111111111,
+        "joint_exact_match": 0.1111111111111111,
+        "error_categories": {
+          "slots_only": 6,
+          "both": 2,
+          "correct": 1
+        }
+      },
+      "arabizi": {
+        "n": 9,
+        "intent": {
+          "COMPLETE_TASK": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 1.0
+          },
+          "CREATE_EVENT": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1-score": 0.6666666666666666,
+            "support": 1.0
+          },
+          "CREATE_REMINDER": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1-score": 0.6666666666666666,
+            "support": 1.0
+          },
+          "CREATE_TASK": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 1.0
+          },
+          "DELETE_REMINDER": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 1.0
+          },
+          "DRAFT_EMAIL": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 1.0
+          },
+          "OUT_OF_SCOPE": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 1.0
+          },
+          "UPDATE_EVENT": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 1.0
+          },
+          "UPDATE_REMINDER": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1-score": 0.6666666666666666,
+            "support": 1.0
+          },
+          "accuracy": 0.4444444444444444,
+          "macro avg": {
+            "precision": 0.2777777777777778,
+            "recall": 0.4444444444444444,
+            "f1-score": 0.33333333333333326,
+            "support": 9.0
+          },
+          "weighted avg": {
+            "precision": 0.2777777777777778,
+            "recall": 0.4444444444444444,
+            "f1-score": 0.33333333333333326,
+            "support": 9.0
+          }
+        },
+        "slots": {
+          "precision": 0.17857142857142858,
+          "recall": 0.3125,
+          "f1": 0.22727272727272727,
+          "support": 16
+        },
+        "slot_exact_match": 0.0,
+        "joint_exact_match": 0.0,
+        "error_categories": {
+          "slots_only": 4,
+          "both": 5
+        }
+      }
+    },
+    "paired": {
+      "groups": 9,
+      "intent_consistency": 0.3333333333333333,
+      "all_variants_jointly_correct": 0.0
+    },
+    "intent_accuracy_delta_from_arabic": {
+      "arabic": {
+        "absolute": 0.0,
+        "relative": 0.0
+      },
+      "code_switched": {
+        "absolute": 0.0,
+        "relative": 0.0
+      },
+      "arabizi": {
+        "absolute": -0.33333333333333337,
+        "relative": -0.4285714285714286
+      }
+    },
+    "configuration": {
+      "seed": 42,
+      "epochs": 5,
+      "learning_rate": 2e-05,
+      "batch_size": 4,
+      "max_length": 96,
+      "max_steps": -1,
+      "evaluation_limit": null,
+      "freeze_encoder": false,
+      "cpu_batch_size": 16,
+      "use_safetensors": false,
+      "source": "CAMeL-Lab/bert-base-arabic-camelbert-da",
+      "revision": "231698eab9ebf0ae7b518a64277b81b2fe829f2d",
+      "mode": "full",
+      "benchmark": "egyptian",
+      "partition_sizes": [
+        702,
+        84,
+        27
+      ],
+      "torch": "2.8.0+cpu",
+      "python": "3.11.18",
+      "device": "cpu",
+      "elapsed_seconds": 441.376608483,
+      "intent_epochs_completed": 5.0,
+      "intent_best_epoch": 5.0,
+      "intent_best_dev_loss": 1.2250940799713135,
+      "slots_epochs_completed": 5.0,
+      "slots_best_epoch": 4.0,
+      "slots_best_dev_loss": 0.8176394104957581,
+      "github_actions_run": "https://github.com/Hossam-elsabbagh/masri-nlu-cross-script/actions/runs/48822768979",
+      "training_commit": "c3880affdac4c54f4a5985826d06a418da270d2d"
+    }
+  },
+  "egyptian/xlmr": {
+    "n": 27,
+    "intent": {
+      "COMPLETE_TASK": {
+        "precision": 0.6666666666666666,
+        "recall": 0.6666666666666666,
+        "f1-score": 0.6666666666666666,
+        "support": 3.0
+      },
+      "CREATE_EVENT": {
+        "precision": 0.6,
+        "recall": 1.0,
+        "f1-score": 0.75,
+        "support": 3.0
+      },
+      "CREATE_REMINDER": {
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1-score": 0.6666666666666666,
+        "support": 3.0
+      },
+      "CREATE_TASK": {
+        "precision": 0.6666666666666666,
+        "recall": 0.6666666666666666,
+        "f1-score": 0.6666666666666666,
+        "support": 3.0
+      },
+      "DELETE_REMINDER": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 3.0
+      },
+      "DRAFT_EMAIL": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 3.0
+      },
+      "OUT_OF_SCOPE": {
+        "precision": 0.5,
+        "recall": 0.3333333333333333,
+        "f1-score": 0.4,
+        "support": 3.0
+      },
+      "UPDATE_EVENT": {
+        "precision": 0.5,
+        "recall": 0.3333333333333333,
+        "f1-score": 0.4,
+        "support": 3.0
+      },
+      "UPDATE_REMINDER": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 3.0
+      },
+      "accuracy": 0.6666666666666666,
+      "macro avg": {
+        "precision": 0.6037037037037037,
+        "recall": 0.6666666666666666,
+        "f1-score": 0.6166666666666667,
+        "support": 27.0
+      },
+      "weighted avg": {
+        "precision": 0.6037037037037037,
+        "recall": 0.6666666666666666,
+        "f1-score": 0.6166666666666666,
+        "support": 27.0
+      }
+    },
+    "slots": {
+      "precision": 0.54,
+      "recall": 0.5625,
+      "f1": 0.5510204081632653,
+      "support": 48
+    },
+    "slot_exact_match": 0.25925925925925924,
+    "joint_exact_match": 0.25925925925925924,
+    "error_categories": {
+      "slots_only": 11,
+      "correct": 7,
+      "both": 9
+    },
+    "confusion_labels": [
+      "COMPLETE_TASK",
+      "CREATE_EVENT",
+      "CREATE_REMINDER",
+      "CREATE_TASK",
+      "DELETE_REMINDER",
+      "DRAFT_EMAIL",
+      "OUT_OF_SCOPE",
+      "UPDATE_EVENT",
+      "UPDATE_REMINDER"
+    ],
+    "confusion_matrix": [
+      [
+        2,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "per_slot": {
+      "DATE": {
+        "precision": 0.45454545454545453,
+        "recall": 0.4166666666666667,
+        "f1": 0.43478260869565216,
+        "support": 12
+      },
+      "EVENT": {
+        "precision": 0.3333333333333333,
+        "recall": 0.3333333333333333,
+        "f1": 0.3333333333333333,
+        "support": 6
+      },
+      "LOCATION": {
+        "precision": 0.5,
+        "recall": 0.3333333333333333,
+        "f1": 0.4,
+        "support": 3
+      },
+      "RECIPIENT": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 3
+      },
+      "TASK": {
+        "precision": 0.52,
+        "recall": 0.7222222222222222,
+        "f1": 0.6046511627906976,
+        "support": 18
+      },
+      "TIME": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 6
+      }
+    },
+    "by_script": {
+      "arabic": {
+        "n": 9,
+        "intent": {
+          "COMPLETE_TASK": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1-score": 0.6666666666666666,
+            "support": 1.0
+          },
+          "CREATE_EVENT": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1-score": 0.6666666666666666,
+            "support": 1.0
+          },
+          "CREATE_REMINDER": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1-score": 0.6666666666666666,
+            "support": 1.0
+          },
+          "CREATE_TASK": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 1.0
+          },
+          "DELETE_REMINDER": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 1.0
+          },
+          "DRAFT_EMAIL": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 1.0
+          },
+          "OUT_OF_SCOPE": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 1.0
+          },
+          "UPDATE_EVENT": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 1.0
+          },
+          "UPDATE_REMINDER": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 1.0
+          },
+          "accuracy": 0.5555555555555556,
+          "macro avg": {
+            "precision": 0.3888888888888889,
+            "recall": 0.5555555555555556,
+            "f1-score": 0.4444444444444444,
+            "support": 9.0
+          },
+          "weighted avg": {
+            "precision": 0.3888888888888889,
+            "recall": 0.5555555555555556,
+            "f1-score": 0.4444444444444444,
+            "support": 9.0
+          }
+        },
+        "slots": {
+          "precision": 0.5294117647058824,
+          "recall": 0.5625,
+          "f1": 0.5454545454545454,
+          "support": 16
+        },
+        "slot_exact_match": 0.2222222222222222,
+        "joint_exact_match": 0.2222222222222222,
+        "error_categories": {
+          "slots_only": 3,
+          "both": 4,
+          "correct": 2
+        }
+      },
+      "code_switched": {
+        "n": 9,
+        "intent": {
+          "COMPLETE_TASK": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 1.0
+          },
+          "CREATE_EVENT": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1-score": 0.6666666666666666,
+            "support": 1.0
+          },
+          "CREATE_REMINDER": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1-score": 0.6666666666666666,
+            "support": 1.0
+          },
+          "CREATE_TASK": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 1.0
+          },
+          "DELETE_REMINDER": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 1.0
+          },
+          "DRAFT_EMAIL": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 1.0
+          },
+          "OUT_OF_SCOPE": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 1.0
+          },
+          "UPDATE_EVENT": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 1.0
+          },
+          "UPDATE_REMINDER": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 1.0
+          },
+          "accuracy": 0.7777777777777778,
+          "macro avg": {
+            "precision": 0.6666666666666666,
+            "recall": 0.7777777777777778,
+            "f1-score": 0.7037037037037037,
+            "support": 9.0
+          },
+          "weighted avg": {
+            "precision": 0.6666666666666666,
+            "recall": 0.7777777777777778,
+            "f1-score": 0.7037037037037037,
+            "support": 9.0
+          }
+        },
+        "slots": {
+          "precision": 0.7647058823529411,
+          "recall": 0.8125,
+          "f1": 0.7878787878787878,
+          "support": 16
+        },
+        "slot_exact_match": 0.5555555555555556,
+        "joint_exact_match": 0.5555555555555556,
+        "error_categories": {
+          "correct": 5,
+          "both": 2,
+          "slots_only": 2
+        }
+      },
+      "arabizi": {
+        "n": 9,
+        "intent": {
+          "COMPLETE_TASK": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 1.0
+          },
+          "CREATE_EVENT": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 1.0
+          },
+          "CREATE_REMINDER": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1-score": 0.6666666666666666,
+            "support": 1.0
+          },
+          "CREATE_TASK": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1-score": 0.6666666666666666,
+            "support": 1.0
+          },
+          "DELETE_REMINDER": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 1.0
+          },
+          "DRAFT_EMAIL": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 1.0
+          },
+          "OUT_OF_SCOPE": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 1.0
+          },
+          "UPDATE_EVENT": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1-score": 0.6666666666666666,
+            "support": 1.0
+          },
+          "UPDATE_REMINDER": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 1.0
+          },
+          "accuracy": 0.6666666666666666,
+          "macro avg": {
+            "precision": 0.5,
+            "recall": 0.6666666666666666,
+            "f1-score": 0.5555555555555556,
+            "support": 9.0
+          },
+          "weighted avg": {
+            "precision": 0.5,
+            "recall": 0.6666666666666666,
+            "f1-score": 0.5555555555555556,
+            "support": 9.0
+          }
+        },
+        "slots": {
+          "precision": 0.3125,
+          "recall": 0.3125,
+          "f1": 0.3125,
+          "support": 16
+        },
+        "slot_exact_match": 0.0,
+        "joint_exact_match": 0.0,
+        "error_categories": {
+          "slots_only": 6,
+          "both": 3
+        }
+      }
+    },
+    "paired": {
+      "groups": 9,
+      "intent_consistency": 0.5555555555555556,
+      "all_variants_jointly_correct": 0.0
+    },
+    "intent_accuracy_delta_from_arabic": {
+      "arabic": {
+        "absolute": 0.0,
+        "relative": 0.0
+      },
+      "code_switched": {
+        "absolute": 0.2222222222222222,
+        "relative": 0.39999999999999997
+      },
+      "arabizi": {
+        "absolute": 0.11111111111111105,
+        "relative": 0.19999999999999987
+      }
+    },
+    "configuration": {
+      "seed": 42,
+      "epochs": 5,
+      "learning_rate": 2e-05,
+      "batch_size": 4,
+      "max_length": 96,
+      "max_steps": -1,
+      "evaluation_limit": null,
+      "freeze_encoder": false,
+      "cpu_batch_size": 16,
+      "use_safetensors": true,
+      "source": "FacebookAI/xlm-roberta-base",
+      "revision": "e73636d4f797dec63c3081bb6ed5c7b0bb3f2089",
+      "mode": "full",
+      "benchmark": "egyptian",
+      "partition_sizes": [
+        702,
+        84,
+        27
+      ],
+      "torch": "2.8.0+cpu",
+      "python": "3.11.18",
+      "device": "cpu",
+      "elapsed_seconds": 384.900675594,
+      "intent_epochs_completed": 5.0,
+      "intent_best_epoch": 5.0,
+      "intent_best_dev_loss": 1.111937403678894,
+      "slots_epochs_completed": 5.0,
+      "slots_best_epoch": 5.0,
+      "slots_best_dev_loss": 0.5053086280822754,
+      "github_actions_run": "https://github.com/Hossam-elsabbagh/masri-nlu-cross-script/actions/runs/48822768979",
+      "training_commit": "c3880affdac4c54f4a5985826d06a418da270d2d"
+    }
+  }
+}

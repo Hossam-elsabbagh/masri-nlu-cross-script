@@ -1,4 +1,5 @@
 Study,Experiment,Slots,Test N,Intent accuracy,Macro F1,Entity F1,Joint exact
+egyptian,improved,selected,27,85.19%,81.75%,73.33%,51.85%
 egyptian,normalized,learned,27,81.48%,80.69%,36.59%,7.41%
 egyptian,normalized,rules,27,81.48%,80.69%,50.00%,7.41%
 egyptian,raw,learned,27,81.48%,80.69%,36.59%,7.41%

@@ -130,10 +130,12 @@ def output_prediction(bundle, text, slot_method="learned"):
     return {
         "intent": intent,
         "decision_score": score,
-        "score_type": "uncalibrated_svm_margin",
+        "score_type": "uncalibrated_svm_margin" if score is not None else "intent_rule",
         "slots": slots,
         "script_type": script,
-        "model": "TF-IDF + Linear SVM",
+        "model": "Egyptian pilot"
+        if slot_method == "egyptian"
+        else "TF-IDF + Linear SVM",
         "preprocessing": bundle["strategy"],
         "slot_method": slot_method,
         "warnings": warnings,
@@ -146,6 +148,8 @@ def main():
     data = sub.add_parser("prepare")
     data.add_argument("--benchmark", choices=(*BENCHMARKS, "all"), default="all")
     sub.add_parser("sources")
+    improve = sub.add_parser("egyptian-improved")
+    improve.add_argument("--development-only", action="store_true")
     review = sub.add_parser("validate-review")
     review.add_argument("file", type=Path)
     baseline = sub.add_parser("baseline")
@@ -166,7 +170,9 @@ def main():
     inference = sub.add_parser("predict")
     inference.add_argument("--model", type=Path, required=True)
     inference.add_argument(
-        "--slot-method", choices=("learned", "rules", "hybrid"), default="learned"
+        "--slot-method",
+        choices=("learned", "rules", "hybrid", "egyptian"),
+        default="learned",
     )
     inference.add_argument("text")
     args = parser.parse_args()
@@ -178,6 +184,12 @@ def main():
         from masrinlu.review import validate_review
 
         print(validate_review(args.file))
+    elif args.command == "egyptian-improved":
+        from masrinlu.egyptian_experiment import run_egyptian_improved
+
+        run_egyptian_improved(
+            *partitions("egyptian", "full"), development_only=args.development_only
+        )
     elif args.command == "prepare":
         for benchmark in BENCHMARKS if args.benchmark == "all" else (args.benchmark,):
             prepare(benchmark)
@@ -218,6 +230,10 @@ def main():
                 ("egyptian", "raw", "arabic"),
             ):
                 run_baseline(benchmark, args.mode, strategy, script)
+        if args.mode == "full":
+            from masrinlu.egyptian_experiment import run_egyptian_improved
+
+            run_egyptian_improved(*partitions("egyptian", "full"))
         if args.transformers:
             from masrinlu.transformer import run_transformer
 

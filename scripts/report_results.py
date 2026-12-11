@@ -76,6 +76,10 @@ def collect():
         [],
     )
     uncertainty = ""
+    pilot_reference = None
+    pilot_selected = None
+    transformer_by_script = []
+    transformer_epochs = []
     sources = {
         name: load_json(OUTPUTS / f"{name}-inspection.json")
         for name in ("massive", "egyptian")
@@ -84,7 +88,11 @@ def collect():
         study, experiment, method = path.parts[-4:-1]
         result = load_json(path)
         runs.append(summarise(study, experiment, method, result))
-        if study == "egyptian" and method == "learned":
+        if (study, experiment, method) == ("egyptian", "raw", "learned"):
+            pilot_reference = result
+        if (study, experiment, method) == ("egyptian", "improved", "selected"):
+            pilot_selected = result
+        if study == "egyptian" and method in {"learned", "selected"}:
             for script, scores in result["by_script"].items():
                 pilot_by_script.append(summarise(script, experiment, method, scores))
             group = result["paired"]
@@ -104,11 +112,12 @@ def collect():
             )
         if (study, experiment, method) in (
             ("massive", "normalized", "learned"),
+            ("egyptian", "improved", "selected"),
             ("egyptian", "raw", "learned"),
         ):
             labels = result["error_categories"]
             errors.append(
-                f"- {study.capitalize()} ({result['n']} examples) had "
+                f"- {study.capitalize()} {experiment}/{method} ({result['n']} examples) had "
                 f"{labels.get('slots_only', 0)} slot-only errors, "
                 f"{labels.get('intent_only', 0)} intent-only errors, and "
                 f"{labels.get('both', 0)} examples with both types of error."
@@ -127,7 +136,26 @@ def collect():
         )
     for path in sorted((OUTPUTS / "full").glob("*/*/metrics.json")):
         study, model = path.parts[-3:-1]
-        full_transformers.append(summarise(study, model, "BIO", load_json(path)))
+        metrics = load_json(path)
+        full_transformers.append(summarise(study, model, "BIO", metrics))
+        if study == "egyptian":
+            transformer_by_script.extend(
+                summarise(script, model, "BIO", result)
+                for script, result in metrics["by_script"].items()
+            )
+        config = metrics["configuration"]
+        if "intent_epochs_completed" in config and "slots_epochs_completed" in config:
+            transformer_epochs.append(
+                (
+                    study,
+                    model,
+                    config["intent_epochs_completed"],
+                    config["intent_best_epoch"],
+                    config["slots_epochs_completed"],
+                    config["slots_best_epoch"],
+                    config["device"],
+                )
+            )
     if not runs:
         raise FileNotFoundError(
             "Run the full baseline pipeline before building the report"
@@ -150,7 +178,10 @@ def collect():
     )
     status = "Full transformer comparisons are unreported."
     if full_transformers:
-        status = "Full transformer runs\n\n" + table(LABELS, full_transformers)
+        status = (
+            f"Completed full transformer runs ({len(full_transformers)} of 4)\n\n"
+            + table(LABELS, full_transformers)
+        )
     if smokes:
         status += "\n\nCompleted transformer smoke checks (frozen encoder, two steps per head)\n\n"
         status += table(
@@ -158,6 +189,48 @@ def collect():
         )
     else:
         status += " No completed transformer smoke artifact was available at report generation."
+    pilot_change = ""
+    development_table = ""
+    if pilot_selected and pilot_reference:
+        pilot_change = (
+            "The Egyptian intent-and-slot profile selected on development improved exact entity F1 "
+            f"from {percent(pilot_reference['slots']['f1'])} to {percent(pilot_selected['slots']['f1'])} "
+            f"and joint exact match from {percent(pilot_reference['joint_exact_match'])} "
+            f"to {percent(pilot_selected['joint_exact_match'])} on the same "
+            f"{pilot_selected['n']} held-out utterances. "
+            "The result measures this generated pilot."
+        )
+        development = pilot_selected["configuration"]["development_results"]
+        development_table = table(
+            ("Profile", "Intent accuracy", "Entity F1", "Joint exact"),
+            [
+                (
+                    name,
+                    percent(score["intent_accuracy"]),
+                    percent(score["exact_entity_f1"]),
+                    percent(score["joint_exact_match"]),
+                )
+                for name, score in development.items()
+            ],
+        )
+    detail_transformers = ""
+    if transformer_by_script:
+        detail_transformers += "\n\n### Full Egyptian transformer results by script\n\n"
+        detail_transformers += table(("Script", *LABELS[1:]), transformer_by_script)
+    if transformer_epochs:
+        detail_transformers += "\n\n### Full training and checkpoint selection\n\n"
+        detail_transformers += table(
+            (
+                "Study",
+                "Model",
+                "Intent epochs",
+                "Best intent epoch",
+                "Slot epochs",
+                "Best slot epoch",
+                "Device",
+            ),
+            transformer_epochs,
+        )
     error_text = "\n".join(errors)
     full_table = table(LABELS, runs)
     detail = table(("Script", *LABELS[1:]), pilot_by_script)
@@ -181,11 +254,21 @@ def collect():
         + "\n\n"
         + uncertainty
         + "\n\n"
+        + (
+            "## Egyptian development selection\n\n"
+            + pilot_change
+            + "\n\n"
+            + development_table
+            + "\n\n"
+            if development_table
+            else ""
+        )
         + "## Exact-match errors\n\n"
         + error_text
         + "\n\n"
         + "## Transformer verification\n\n"
         + status
+        + detail_transformers
         + "\n",
         encoding="utf-8",
     )
@@ -202,10 +285,15 @@ def collect():
         if row[0] == "massive"
         and row[2] == "learned"
         or row[0] == "egyptian"
-        and row[1] in {"raw", "raw-arabic-only"}
+        and row[1] in {"raw", "raw-arabic-only", "improved"}
     ]
     report = template.replace(
-        "{{RESULTS}}", "\n\n".join((intro, table(LABELS, main), uncertainty, status))
+        "{{RESULTS}}",
+        "\n\n".join(
+            x
+            for x in (intro, table(LABELS, main), uncertainty, pilot_change, status)
+            if x
+        ),
     )
     report = report.replace("{{ERRORS}}", error_text)
     (DOCS / "academic_report.md").write_text(report, encoding="utf-8")

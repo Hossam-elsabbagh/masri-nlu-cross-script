@@ -52,13 +52,14 @@ On macOS or Linux, use `.venv/bin/python` in place of `& $py`. Preparation write
 ```powershell
 & $py -m masrinlu.cli baseline --benchmark massive --mode full --strategy normalized
 & $py -m masrinlu.cli baseline --benchmark egyptian --mode full --strategy transliterated
+& $py -m masrinlu.cli egyptian-improved
 & $py -m masrinlu.cli baseline --benchmark egyptian --mode full --strategy raw --train-script arabic
 & $py -m pip install -r requirements-transformers.txt
 & $py -m masrinlu.cli transformer --model camelbert --benchmark massive --mode quick
 & $py -m masrinlu.cli transformer --model xlmr --benchmark massive --mode quick
 ```
 
-Add `--transformers` to the complete pipeline to request both backbones on both benchmarks. Quick transformer mode freezes the pretrained encoder and runs two training steps per head. Full transformer mode updates the entire encoder and selects the checkpoint by validation loss. Full transformer experiments require suitable GPU memory and disk space and are marked by execution status in the results. See [reproducibility](docs/reproducibility.md).
+Add `--transformers` to the complete pipeline to request both backbones on both benchmarks. Quick transformer mode freezes the pretrained encoder and runs two training steps per head. Full transformer mode updates the entire encoder and selects the checkpoint by validation loss. The manual full-training workflow runs both backbones on both benchmarks and exports aggregate metrics and loss plots. See the [full-training run](https://github.com/Hossam-elsabbagh/masri-nlu-cross-script/actions/runs/48822768979) and [verified metrics](docs/transformer_full_results.json). Full transformer experiments require suitable GPU memory and disk space and are marked by execution status in the results. See [reproducibility](docs/reproducibility.md).
 
 The CPU smoke checks trained and reloaded both task heads for both backbones on both datasets. The workflow publishes aggregate metrics and loss logs. See the [transformer evidence](docs/transformer_smoke_results.json) and the [recorded GitHub Actions run](https://github.com/Hossam-elsabbagh/masri-nlu-cross-script/actions/runs/48821271153).
 
@@ -69,10 +70,10 @@ The CPU smoke checks trained and reloaded both task heads for both backbones on 
 & $py demo/app.py
 ```
 
-Open [the local Gradio demo](http://127.0.0.1:7860). It loads the full Egyptian baseline and includes request examples in all three writing styles. For the demo, temporal rule matches take precedence over overlapping learned spans. The reported experiments score both slot methods independently. A missing checkpoint prevents startup. The prediction includes a model decision margin, original-text slots, and warnings. For example, the intended interpretation of “fakarni bel meeting bokra el sa3a 6 masa2an” is `CREATE_REMINDER`, with task `meeting`, date `tomorrow`, and time `18:00`. Use the demo to inspect its actual prediction. The slot normalizer leaves an ambiguous “6” unresolved.
+Open [the local Gradio demo](http://127.0.0.1:7860). The demo prefers the Egyptian profile selected on development and falls back to the original hybrid baseline when that artifact is unavailable. It includes request examples in all three writing styles. Each model is loaded from a real local checkpoint. The prediction includes a model decision margin, original-text slots, and warnings. For example, the intended interpretation of “fakarni bel meeting bokra el sa3a 6 masa2an” is `CREATE_REMINDER`, with task `meeting`, date `tomorrow`, and time `18:00`. Use the demo to inspect its actual prediction. The slot normalizer leaves an ambiguous “6” unresolved.
 
 ```powershell
-& $py -m masrinlu.cli predict --model outputs/full/egyptian/raw/baseline.joblib --slot-method hybrid "fakarni bel meeting bokra el sa3a 6 masa2an"
+& $py -m masrinlu.cli predict --model outputs/full/egyptian/improved/baseline.joblib --slot-method egyptian "fakarni bel meeting bokra el sa3a 6 masa2an"
 ```
 
 ## Project files

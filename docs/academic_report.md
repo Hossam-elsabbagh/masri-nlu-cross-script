@@ -42,11 +42,11 @@ The pilot expands original templates with typed slot values. Each semantic group
 
 ### Model architectures
 
-The intent baseline concatenates word-level and character-level TF-IDF representations and fits a linear SVM. The slot baselines use temporal rules and a contextual BIO tagger with a linear SVM. The transformer implementation trains separate sequence-classification and token-classification heads over CAMeLBERT-DA or XLM-R. Token offsets determine BIO alignment, and special tokens are ignored in the loss.
+The intent baseline concatenates word-level and character-level TF-IDF representations and fits a linear SVM. The slot baselines use temporal rules and a contextual BIO tagger with a linear SVM. The improved Egyptian profile combines the SVM with domain and action cues and extracts exact spans using temporal landmarks, clitic handling, and intent-specific slot roles. The transformer implementation trains separate sequence-classification and token-classification heads over CAMeLBERT-DA or XLM-R. Token offsets determine BIO alignment, and special tokens are ignored in the loss.
 
 ### Experimental setup
 
-Model selection uses development macro F1 for the baseline and validation loss for full transformer runs. MASSIVE uses its official partitions with cross-partition duplicates removed from lower-priority partitions. The Egyptian controlled run limits training and validation to Arabic script and evaluates all three styles. Transformer smoke checks use frozen encoders and two steps per head.
+Model selection uses development macro F1 for the baseline and validation loss for full transformer runs. MASSIVE uses its official partitions with cross-partition duplicates removed from lower-priority partitions. The Egyptian controlled run limits training and validation to Arabic script and evaluates all three styles. The Egyptian improvement profiles were selected by development joint exact match, with exact entity F1 and intent accuracy as tie-breakers. Full transformer runs fine-tune both task models on all fit examples and reload the best development-loss checkpoints. Smoke checks use frozen encoders and two steps per head.
 
 ### Evaluation metrics
 
@@ -58,6 +58,7 @@ MASSIVE contributed 16,521 valid source rows across 60 intent labels and 55 obse
 
 | Study | Experiment | Slots | Test N | Intent accuracy | Macro F1 | Entity F1 | Joint exact |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| egyptian | improved | selected | 27 | 85.19% | 81.75% | 73.33% | 51.85% |
 | egyptian | raw | learned | 27 | 81.48% | 80.69% | 36.59% | 7.41% |
 | egyptian | raw | rules | 27 | 81.48% | 80.69% | 50.00% | 7.41% |
 | egyptian | raw-arabic-only | learned | 27 | 48.15% | 48.89% | 12.31% | 11.11% |
@@ -67,7 +68,14 @@ MASSIVE contributed 16,521 valid source rows across 60 intent labels and 55 obse
 
 The normalized MASSIVE baseline's intent accuracy has a 95% Wilson interval of 77.45% to 80.38% under an independent-utterance approximation.
 
-Full transformer comparisons are unreported.
+The Egyptian intent-and-slot profile selected on development improved exact entity F1 from 36.59% to 73.33% and joint exact match from 7.41% to 51.85% on the same 27 held-out utterances. The result measures this generated pilot.
+
+Completed full transformer runs (2 of 4)
+
+| Study | Experiment | Slots | Test N | Intent accuracy | Macro F1 | Entity F1 | Joint exact |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| egyptian | camelbert | BIO | 27 | 66.67% | 62.06% | 33.03% | 11.11% |
+| egyptian | xlmr | BIO | 27 | 66.67% | 61.67% | 55.10% | 25.93% |
 
 Completed transformer smoke checks (frozen encoder, two steps per head)
 
@@ -84,8 +92,9 @@ The MASSIVE run estimates performance on retained official test examples within 
 
 ### Error analysis
 
-- Egyptian (27 examples) had 20 slot-only errors, 0 intent-only errors, and 5 examples with both types of error.
-- Massive (2974 examples) had 788 slot-only errors, 341 intent-only errors, and 285 examples with both types of error.
+- Egyptian improved/selected (27 examples) had 9 slot-only errors, 0 intent-only errors, and 4 examples with both types of error.
+- Egyptian raw/learned (27 examples) had 20 slot-only errors, 0 intent-only errors, and 5 examples with both types of error.
+- Massive normalized/learned (2974 examples) had 788 slot-only errors, 341 intent-only errors, and 285 examples with both types of error.
 
 ### Limitations
 
@@ -97,7 +106,7 @@ Training and evidence are restricted to permitted resources. The repository excl
 
 ### Conclusion
 
-The baseline supports exact-span evaluation on MASSIVE and paired comparison on the Egyptian pilot. The joint metric exposes errors that intent accuracy alone misses. Independent annotations and full transformer comparisons are needed to estimate reliability across natural Egyptian writing styles.
+The baseline supports exact-span evaluation on MASSIVE and paired comparison on the Egyptian pilot. The joint metric exposes errors that intent accuracy alone misses. Independent annotation and a naturally written Egyptian benchmark are needed to estimate reliability across everyday writing styles.
 
 ### References
 

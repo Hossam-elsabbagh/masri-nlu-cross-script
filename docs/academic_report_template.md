@@ -42,11 +42,11 @@ The pilot expands original templates with typed slot values. Each semantic group
 
 ### Model architectures
 
-The intent baseline concatenates word-level and character-level TF-IDF representations and fits a linear SVM. The slot baselines use temporal rules and a contextual BIO tagger with a linear SVM. The transformer implementation trains separate sequence-classification and token-classification heads over CAMeLBERT-DA or XLM-R. Token offsets determine BIO alignment, and special tokens are ignored in the loss.
+The intent baseline concatenates word-level and character-level TF-IDF representations and fits a linear SVM. The slot baselines use temporal rules and a contextual BIO tagger with a linear SVM. The improved Egyptian profile combines the SVM with domain and action cues and extracts exact spans using temporal landmarks, clitic handling, and intent-specific slot roles. The transformer implementation trains separate sequence-classification and token-classification heads over CAMeLBERT-DA or XLM-R. Token offsets determine BIO alignment, and special tokens are ignored in the loss.
 
 ### Experimental setup
 
-Model selection uses development macro F1 for the baseline and validation loss for full transformer runs. MASSIVE uses its official partitions with cross-partition duplicates removed from lower-priority partitions. The Egyptian controlled run limits training and validation to Arabic script and evaluates all three styles. Transformer smoke checks use frozen encoders and two steps per head.
+Model selection uses development macro F1 for the baseline and validation loss for full transformer runs. MASSIVE uses its official partitions with cross-partition duplicates removed from lower-priority partitions. The Egyptian controlled run limits training and validation to Arabic script and evaluates all three styles. The Egyptian improvement profiles were selected by development joint exact match, with exact entity F1 and intent accuracy as tie-breakers. Full transformer runs fine-tune both task models on all fit examples and reload the best development-loss checkpoints. Smoke checks use frozen encoders and two steps per head.
 
 ### Evaluation metrics
 
@@ -74,7 +74,7 @@ Training and evidence are restricted to permitted resources. The repository excl
 
 ### Conclusion
 
-The baseline supports exact-span evaluation on MASSIVE and paired comparison on the Egyptian pilot. The joint metric exposes errors that intent accuracy alone misses. Independent annotations and full transformer comparisons are needed to estimate reliability across natural Egyptian writing styles.
+The baseline supports exact-span evaluation on MASSIVE and paired comparison on the Egyptian pilot. The joint metric exposes errors that intent accuracy alone misses. Independent annotation and a naturally written Egyptian benchmark are needed to estimate reliability across everyday writing styles.
 
 ### References
 

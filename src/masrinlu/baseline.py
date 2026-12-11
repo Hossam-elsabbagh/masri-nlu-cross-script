@@ -159,6 +159,14 @@ def train(train_rows, dev_rows, strategy):
 
 
 def predict(bundle, text, slot_method="learned"):
+    if slot_method == "egyptian":
+        from masrinlu.egyptian import apply_profile
+
+        if "egyptian_profile" not in bundle:
+            raise ValueError(
+                "Load the Egyptian pilot artifact to use its selected profile"
+            )
+        return apply_profile(bundle, text, bundle["egyptian_profile"])
     if not isinstance(text, str) or not text.strip():
         raise ValueError("Enter a nonempty text request")
     if len(text) > 2000:
