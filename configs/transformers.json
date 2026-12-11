@@ -1,0 +1,8 @@
+{
+  "models": {
+    "camelbert": "CAMeL-Lab/bert-base-arabic-camelbert-da",
+    "xlmr": "FacebookAI/xlm-roberta-base"
+  },
+  "quick": {"seed": 42, "epochs": 1, "learning_rate": 0.0002, "batch_size": 2, "max_length": 48, "max_steps": 2, "evaluation_limit": 18, "freeze_encoder": true},
+  "full": {"seed": 42, "epochs": 5, "learning_rate": 0.00002, "batch_size": 4, "max_length": 96, "max_steps": -1, "evaluation_limit": null, "freeze_encoder": false}
+}

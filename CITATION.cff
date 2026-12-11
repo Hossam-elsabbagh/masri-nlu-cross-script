@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Cite this software using the metadata below."
+title: "MasriNLU: Robust Intent Recognition and Slot Extraction Across Egyptian Arabic, Arabizi, and Code-Switched Text"
+type: software
+version: 0.1.0
+authors:
+  - given-names: Hossam
+    family-names: Elsabbagh
+  - given-names: Mohamed
+    family-names: Ahmed
+repository-code: "https://github.com/Hossam-elsabbagh/masri-nlu-cross-script"
+license: MIT

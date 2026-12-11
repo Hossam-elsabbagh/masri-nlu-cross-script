@@ -1,0 +1,13 @@
+Study,Experiment,Slots,Test N,Intent accuracy,Macro F1,Entity F1,Joint exact
+egyptian,normalized,learned,27,81.48%,80.69%,36.59%,7.41%
+egyptian,normalized,rules,27,81.48%,80.69%,50.00%,7.41%
+egyptian,raw,learned,27,81.48%,80.69%,36.59%,7.41%
+egyptian,raw,rules,27,81.48%,80.69%,50.00%,7.41%
+egyptian,raw-arabic-only,learned,27,48.15%,48.89%,12.31%,11.11%
+egyptian,raw-arabic-only,rules,27,48.15%,48.89%,50.00%,11.11%
+egyptian,transliterated,learned,27,81.48%,80.69%,36.59%,7.41%
+egyptian,transliterated,rules,27,81.48%,80.69%,50.00%,7.41%
+massive,normalized,learned,2974,78.95%,73.78%,65.95%,52.45%
+massive,normalized,rules,2974,78.95%,73.78%,12.40%,25.82%
+massive,raw,learned,2974,78.14%,72.50%,65.95%,51.58%
+massive,raw,rules,2974,78.14%,72.50%,12.40%,25.42%
