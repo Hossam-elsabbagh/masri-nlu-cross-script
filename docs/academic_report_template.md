@@ -58,6 +58,8 @@ Intent evaluation records accuracy, macro precision, recall and F1, weighted F1,
 
 ### Comparative analysis
 
+{{COMPARISONS}}
+
 The MASSIVE run estimates performance on retained official test examples within the source locale. The Egyptian runs compare script effects within nine matched test groups. A single example changes each script’s accuracy by over eleven percentage points. Comparisons across the two tasks also reflect differences in the ontology, annotation source, sample size, and difficulty.
 
 ### Error analysis

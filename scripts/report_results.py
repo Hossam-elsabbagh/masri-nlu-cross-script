@@ -66,6 +66,34 @@ def wilson_interval(accuracy, count):
     )
 
 
+def transformer_records(mode):
+    suffix = "smoke" if mode == "quick" else "full"
+    published = DOCS / f"transformer_{suffix}_results.json"
+    records = load_json(published) if published.is_file() else {}
+    for path in (OUTPUTS / mode).glob("*/*/metrics.json"):
+        study, model = path.parts[-3:-1]
+        record = load_json(path)
+        if record["configuration"]["mode"] == mode:
+            records[f"{study}/{model}"] = record
+    return [(name.split("/", 1), record) for name, record in sorted(records.items())]
+
+
+def compare_study(title, candidates):
+    if len(candidates) < 2:
+        return ""
+    observations = (
+        ("intent accuracy", lambda run: run["intent"]["accuracy"]),
+        ("exact entity F1", lambda run: run["slots"]["f1"]),
+        ("joint exact match", lambda run: run["joint_exact_match"]),
+    )
+    sentences = []
+    for metric, value in observations:
+        best = max(value(record) for record in candidates.values())
+        leaders = [name for name, result in candidates.items() if value(result) == best]
+        sentences.append(f"{' and '.join(leaders)} led {metric} at {percent(best)}")
+    return f"For {title}, " + ", ".join(sentences[:-1]) + ", and " + sentences[-1] + "."
+
+
 def collect():
     runs, pilot_by_script, errors, smokes, paired, full_transformers = (
         [],
@@ -80,6 +108,7 @@ def collect():
     pilot_selected = None
     transformer_by_script = []
     transformer_epochs = []
+    study_candidates = {"egyptian": {}, "massive": {}}
     sources = {
         name: load_json(OUTPUTS / f"{name}-inspection.json")
         for name in ("massive", "egyptian")
@@ -92,6 +121,7 @@ def collect():
             pilot_reference = result
         if (study, experiment, method) == ("egyptian", "improved", "selected"):
             pilot_selected = result
+            study_candidates["egyptian"]["the guided profile"] = result
         if study == "egyptian" and method in {"learned", "selected"}:
             for script, scores in result["by_script"].items():
                 pilot_by_script.append(summarise(script, experiment, method, scores))
@@ -105,6 +135,7 @@ def collect():
                 ]
             )
         if (study, experiment, method) == ("massive", "normalized", "learned"):
+            study_candidates["massive"]["the normalized baseline"] = result
             lower, upper = wilson_interval(result["intent"]["accuracy"], result["n"])
             uncertainty = (
                 f"The normalized MASSIVE baseline's intent accuracy has a 95% Wilson interval "
@@ -122,9 +153,7 @@ def collect():
                 f"{labels.get('intent_only', 0)} intent-only errors, and "
                 f"{labels.get('both', 0)} examples with both types of error."
             )
-    for path in sorted((OUTPUTS / "quick").glob("*/*/metrics.json")):
-        study, model = path.parts[-3:-1]
-        result = load_json(path)
+    for (study, model), result in transformer_records("quick"):
         smokes.append(
             [
                 study,
@@ -134,9 +163,9 @@ def collect():
                 result["configuration"]["revision"],
             ]
         )
-    for path in sorted((OUTPUTS / "full").glob("*/*/metrics.json")):
-        study, model = path.parts[-3:-1]
-        metrics = load_json(path)
+    for (study, model), metrics in transformer_records("full"):
+        model_title = {"camelbert": "CAMeLBERT-DA", "xlmr": "XLM-R"}.get(model, model)
+        study_candidates[study][model_title] = metrics
         full_transformers.append(summarise(study, model, "BIO", metrics))
         if study == "egyptian":
             transformer_by_script.extend(
@@ -160,9 +189,14 @@ def collect():
         raise FileNotFoundError(
             "Run the full baseline pipeline before building the report"
         )
+    manifest_path = DOCS / "source_manifest.json"
     if (OUTPUTS / "sources.json").is_file():
         sources["supplementary"] = load_json(OUTPUTS / "sources.json")
-    save_json(DOCS / "source_manifest.json", sources)
+    elif manifest_path.is_file():
+        published_manifest = load_json(manifest_path)
+        if "supplementary" in published_manifest:
+            sources["supplementary"] = published_manifest["supplementary"]
+    save_json(manifest_path, sources)
     dataset_chart(sources["egyptian"], OUTPUTS / "egyptian-intents.png")
     dataset_chart(sources["massive"], OUTPUTS / "massive-intents.png")
     massive, pilot = sources["massive"], sources["egyptian"]
@@ -231,6 +265,14 @@ def collect():
             ),
             transformer_epochs,
         )
+    comparisons = "\n\n".join(
+        summary
+        for study, label in (
+            ("massive", "MASSIVE Arabic"),
+            ("egyptian", "the Egyptian pilot"),
+        )
+        if (summary := compare_study(label, study_candidates[study]))
+    )
     error_text = "\n".join(errors)
     full_table = table(LABELS, runs)
     detail = table(("Script", *LABELS[1:]), pilot_by_script)
@@ -269,6 +311,11 @@ def collect():
         + "## Transformer verification\n\n"
         + status
         + detail_transformers
+        + (
+            "\n\n### Comparison of measured runs\n\n" + comparisons
+            if comparisons
+            else ""
+        )
         + "\n",
         encoding="utf-8",
     )
@@ -295,6 +342,7 @@ def collect():
             if x
         ),
     )
+    report = report.replace("{{COMPARISONS}}", comparisons)
     report = report.replace("{{ERRORS}}", error_text)
     (DOCS / "academic_report.md").write_text(report, encoding="utf-8")
 

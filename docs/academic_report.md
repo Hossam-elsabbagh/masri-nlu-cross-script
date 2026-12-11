@@ -70,23 +70,32 @@ The normalized MASSIVE baseline's intent accuracy has a 95% Wilson interval of 7
 
 The Egyptian intent-and-slot profile selected on development improved exact entity F1 from 36.59% to 73.33% and joint exact match from 7.41% to 51.85% on the same 27 held-out utterances. The result measures this generated pilot.
 
-Completed full transformer runs (2 of 4)
+Completed full transformer runs (3 of 4)
 
 | Study | Experiment | Slots | Test N | Intent accuracy | Macro F1 | Entity F1 | Joint exact |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | egyptian | camelbert | BIO | 27 | 66.67% | 62.06% | 33.03% | 11.11% |
 | egyptian | xlmr | BIO | 27 | 66.67% | 61.67% | 55.10% | 25.93% |
+| massive | camelbert | BIO | 2974 | 80.13% | 72.32% | 66.95% | 55.88% |
 
 Completed transformer smoke checks (frozen encoder, two steps per head)
 
 | Study | Model | Test N | Device | Model revision |
 | --- | --- | --- | --- | --- |
+| camelbert | egyptian | 18 | cpu | 231698eab9ebf0ae7b518a64277b81b2fe829f2d |
+| camelbert | massive | 18 | cpu | 231698eab9ebf0ae7b518a64277b81b2fe829f2d |
 | egyptian | camelbert | 18 | cpu | 231698eab9ebf0ae7b518a64277b81b2fe829f2d |
 | egyptian | xlmr | 18 | cpu | e73636d4f797dec63c3081bb6ed5c7b0bb3f2089 |
 | massive | camelbert | 18 | cpu | 231698eab9ebf0ae7b518a64277b81b2fe829f2d |
 | massive | xlmr | 18 | cpu | e73636d4f797dec63c3081bb6ed5c7b0bb3f2089 |
+| xlmr | egyptian | 18 | cpu | e73636d4f797dec63c3081bb6ed5c7b0bb3f2089 |
+| xlmr | massive | 18 | cpu | e73636d4f797dec63c3081bb6ed5c7b0bb3f2089 |
 
 ### Comparative analysis
+
+For MASSIVE Arabic, CAMeLBERT-DA led intent accuracy at 80.13%, CAMeLBERT-DA led exact entity F1 at 66.95%, and CAMeLBERT-DA led joint exact match at 55.88%.
+
+For the Egyptian pilot, the guided profile led intent accuracy at 85.19%, the guided profile led exact entity F1 at 73.33%, and the guided profile led joint exact match at 51.85%.
 
 The MASSIVE run estimates performance on retained official test examples within the source locale. The Egyptian runs compare script effects within nine matched test groups. A single example changes each script’s accuracy by over eleven percentage points. Comparisons across the two tasks also reflect differences in the ontology, annotation source, sample size, and difficulty.
 
